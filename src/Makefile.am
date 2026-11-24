@@ -147,7 +147,7 @@ $(SYMLINKS): $(CDECL)
 	rm -f $@
 	$(LN_S) $(CDECL) $@
 
-tidy:
+itidy:
 	@for file in *.h *.c; do \
 	  [ ! -f "$$file" ] || \
 	    include-tidy $(TIDY_FLAGS) $(TIDY_CFLAGS) "$$file" || exit $$?; \
