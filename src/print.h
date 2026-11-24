@@ -396,6 +396,24 @@ void print_type_ast( c_typedef_t const *tdef, FILE *fout );
 void print_type_decl( c_typedef_t const *tdef, decl_flags_t decl_flags,
                       FILE *fout );
 
+/**
+ * Prints the **cdecl** usage message, then exits.
+ *
+ * @param status The status to exit with.  If it is `EX_OK`, prints to standard
+ * output; otherwise prints to standard error.
+ */
+_Noreturn
+void print_usage( int status );
+
+/**
+ * Prints the **cdecl** version and possibly configure feature &amp; package
+ * options and whether GNU **readline**(3) is genuine.
+ *
+ * @param verbose If `true`, prints configure feature &amp; package options and
+ * whether GNU **readline**(3) is genuine.
+ */
+void print_version( bool verbose );
+
 ///////////////////////////////////////////////////////////////////////////////
 
 /** @} */

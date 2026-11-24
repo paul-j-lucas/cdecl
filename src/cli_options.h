@@ -92,6 +92,15 @@ struct option const* cli_option_next( struct option const *option );
  */
 void cli_options_init( int *const pargc, char const *const *pargv[] );
 
+/**
+ * Gets the help message for \a short_opt.
+ *
+ * @param short_opt The option to get the help for.
+ * @return Returns said help message.
+ */
+NODISCARD
+char const* option_help( int short_opt );
+
 ///////////////////////////////////////////////////////////////////////////////
 
 /** @} */

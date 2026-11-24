@@ -178,8 +178,8 @@ static struct option const OPTIONS[] = {
  *
  * @note It is indexed by short option characters.
  *
+ * @sa option_help()
  * @sa OPTIONS
- * @sa get_opt_help()
  */
 static char const *const OPTIONS_HELP[] = {
   [ COPT(ALT_TOKENS) ] = "Print alternative tokens",
@@ -233,11 +233,6 @@ static struct option const* get_option( int );
 
 static void                 print_commands( void );
 static void                 print_options( void );
-
-_Noreturn
-static void                 print_usage( int );
-
-static void                 print_version( bool );
 
 ////////// local functions ////////////////////////////////////////////////////
 
@@ -370,21 +365,6 @@ static char const* get_opt_format( int short_opt ) {
     long_opt[0] != '\0' ? "/" : "",
     short_opt
   );
-}
-
-/**
- * Gets the help message for \a short_opt.
- *
- * @param short_opt The option to get the help for.
- * @return Returns said help message.
- */
-NODISCARD
-static char const* get_opt_help( int short_opt ) {
-  assert( short_opt > 0 );
-  assert( STATIC_CAST( unsigned, short_opt ) < ARRAY_SIZE( OPTIONS_HELP ) );
-  char const *const help = OPTIONS_HELP[ short_opt ];
-  assert( help != NULL );
-  return help;
 }
 
 /**
@@ -778,132 +758,10 @@ static void print_options( void ) {
   FOREACH_CLI_OPTION( option ) {
     PRINTF(
       "--%s -%c %s\n",
-      option->name, option->val, get_opt_help( option->val )
+      option->name, option->val, option_help( option->val )
     );
   }
 }
-
-/**
- * Prints the **cdecl** usage message, then exits.
- *
- * @param status The status to exit with.  If it is `EX_OK`, prints to standard
- * output; otherwise prints to standard error.
- */
-_Noreturn
-static void print_usage( int status ) {
-  // pre-flight to calculate longest long option length
-  size_t longest_opt_len = 0;
-  FOREACH_CLI_OPTION( option ) {
-    size_t long_opt_len = strlen( option->name );
-    switch ( option->has_arg ) {
-      case no_argument:
-        break;
-      case optional_argument:
-        long_opt_len += STRLITLEN( "[=ARG]" );
-        break;
-      case required_argument:
-        long_opt_len += STRLITLEN( "=ARG" );
-        break;
-    } // switch
-    if ( long_opt_len > longest_opt_len )
-      longest_opt_len = long_opt_len;
-  } // for
-
-  FILE *const fout = status == EX_OK ? stdout : stderr;
-  FPRINTF( fout, "usage: %s [options] [command...]\noptions:\n", prog_name );
-
-  FOREACH_CLI_OPTION( option ) {
-    FPRINTF( fout, "  --%s", option->name );
-    size_t long_opt_len = strlen( option->name );
-    switch ( option->has_arg ) {
-      case no_argument:
-        break;
-      case optional_argument:
-        long_opt_len += STATIC_CAST( size_t, fprintf( fout, "[=ARG]" ) );
-        break;
-      case required_argument:
-        long_opt_len += STATIC_CAST( size_t, fprintf( fout, "=ARG" ) );
-        break;
-    } // switch
-    assert( long_opt_len <= longest_opt_len );
-    FPUTNSP( longest_opt_len - long_opt_len, fout );
-    FPRINTF( fout, " (-%c) %s.\n", option->val, get_opt_help( option->val ) );
-  } // for
-
-  FPUTS(
-    "\n"
-    PACKAGE_NAME " home page: " PACKAGE_URL "\n"
-    "Report bugs to: " PACKAGE_BUGREPORT "\n",
-    fout
-  );
-
-  exit( status );
-}
-
-/**
- * Convenience macro for printing a `configure` option.
- *
- * @param OPT The option string literal to print (without the leading `--`).
- */
-#define PUT_CONFIG_OPT(OPT) BLOCK( \
-  fputs( "\n  --" OPT, stdout ); printed_opt = true; )
-
-// LCOV_EXCL_START
-/**
- * Prints the **cdecl** version and possibly configure feature &amp; package
- * options and whether GNU **readline**(3) is genuine.
- *
- * @param verbose If `true`, prints configure feature &amp; package options and
- * whether GNU **readline**(3) is genuine.
- */
-static void print_version( bool verbose ) {
-  PUTS(
-    PACKAGE_STRING "\n"
-    "Copyright (C) " CDECL_COPYRIGHT_YEAR " " CDECL_PRIMARY_AUTHOR "\n"
-    "License " CDECL_LICENSE " <" CDECL_LICENSE_URL ">.\n"
-    "This is free software: you are free to change and redistribute it.\n"
-    "There is NO WARRANTY to the extent permitted by law.\n"
-  );
-  if ( !verbose )
-    return;
-
-  PUTS( "\nconfigure feature & package options:" );
-  bool printed_opt = false;
-#ifdef NDEBUG
-  PUT_CONFIG_OPT( "disable-assert" );
-#endif /* NDEBUG */
-#ifndef ENABLE_TERM_SIZE
-  PUT_CONFIG_OPT( "disable-term-size" );
-#endif /* ENABLE_TERM_SIZE */
-#ifdef ENABLE_ASAN
-  PUT_CONFIG_OPT( "enable-asan" );
-#endif /* ENABLE_ASAN */
-#ifdef ENABLE_BISON_DEBUG
-  PUT_CONFIG_OPT( "enable-bison-debug" );
-#endif /* ENABLE_BISON_DEBUG */
-#ifdef ENABLE_COVERAGE
-  PUT_CONFIG_OPT( "enable-coverage" );
-#endif /* ENABLE_COVERAGE */
-#ifdef ENABLE_FLEX_DEBUG
-  PUT_CONFIG_OPT( "enable-flex-debug" );
-#endif /* ENABLE_FLEX_DEBUG */
-#ifdef ENABLE_MSAN
-  PUT_CONFIG_OPT( "enable-msan" );
-#endif /* ENABLE_MSAN */
-#ifdef ENABLE_UBSAN
-  PUT_CONFIG_OPT( "enable-ubsan" );
-#endif /* ENABLE_UBSAN */
-#ifndef WITH_READLINE
-  PUT_CONFIG_OPT( "without-readline" );
-#endif /* WITH_READLINE */
-  if ( !printed_opt )
-    PUTS( " none" );
-  putchar( '\n' );
-#ifdef WITH_READLINE
-  printf( "genuine GNU readline(3): %s\n", HAVE_GENUINE_GNU_READLINE ? "yes" : "no" );
-#endif /* WITH_READLINE */
-}
-// LCOV_EXCL_STOP
 
 ////////// extern functions ///////////////////////////////////////////////////
 
@@ -933,6 +791,14 @@ void cli_options_init( int *const pargc, char const *const *pargv[] ) {
   }
 
   parse_options( pargc, pargv );
+}
+
+char const* option_help( int short_opt ) {
+  assert( short_opt > 0 );
+  assert( STATIC_CAST( unsigned, short_opt ) < ARRAY_SIZE( OPTIONS_HELP ) );
+  char const *const help = OPTIONS_HELP[ short_opt ];
+  assert( help != NULL );
+  return help;
 }
 
 ///////////////////////////////////////////////////////////////////////////////

@@ -41,6 +41,7 @@
 #include "cdecl_dym.h"
 #include "cdecl_keyword.h"
 #include "cdecl_term.h"
+#include "cli_options.h"
 #include "color.h"
 #include "did_you_mean.h"
 #include "english.h"
@@ -65,7 +66,17 @@
 
 /// @endcond
 
-////////// local constants/////////////////////////////////////////////////////
+////////// macros /////////////////////////////////////////////////////////////
+
+/**
+ * Convenience macro for printing a `configure` option.
+ *
+ * @param OPT The option string literal to print (without the leading `--`).
+ */
+#define PUT_CONFIG_OPT(OPT) BLOCK( \
+  fputs( "\n  --" OPT, stdout ); printed_opt = true; )
+
+////////// local constants ////////////////////////////////////////////////////
 
 /// @cond DOXYGEN_IGNORE
 
@@ -625,6 +636,106 @@ void print_type_decl( c_typedef_t const *tdef, decl_flags_t decl_flags,
   else
     c_typedef_gibberish( tdef, decl_flags, fout );
 }
+
+void print_usage( int status ) {
+  // pre-flight to calculate longest long option length
+  size_t longest_opt_len = 0;
+  FOREACH_CLI_OPTION( option ) {
+    size_t long_opt_len = strlen( option->name );
+    switch ( option->has_arg ) {
+      case no_argument:
+        break;
+      case optional_argument:
+        long_opt_len += STRLITLEN( "[=ARG]" );
+        break;
+      case required_argument:
+        long_opt_len += STRLITLEN( "=ARG" );
+        break;
+    } // switch
+    if ( long_opt_len > longest_opt_len )
+      longest_opt_len = long_opt_len;
+  } // for
+
+  FILE *const fout = status == EX_OK ? stdout : stderr;
+  FPRINTF( fout, "usage: %s [options] [command...]\noptions:\n", prog_name );
+
+  FOREACH_CLI_OPTION( option ) {
+    FPRINTF( fout, "  --%s", option->name );
+    size_t long_opt_len = strlen( option->name );
+    switch ( option->has_arg ) {
+      case no_argument:
+        break;
+      case optional_argument:
+        long_opt_len += STATIC_CAST( size_t, fprintf( fout, "[=ARG]" ) );
+        break;
+      case required_argument:
+        long_opt_len += STATIC_CAST( size_t, fprintf( fout, "=ARG" ) );
+        break;
+    } // switch
+    assert( long_opt_len <= longest_opt_len );
+    FPUTNSP( longest_opt_len - long_opt_len, fout );
+    FPRINTF( fout, " (-%c) %s.\n", option->val, option_help( option->val ) );
+  } // for
+
+  FPUTS(
+    "\n"
+    PACKAGE_NAME " home page: " PACKAGE_URL "\n"
+    "Report bugs to: " PACKAGE_BUGREPORT "\n",
+    fout
+  );
+
+  exit( status );
+}
+
+// LCOV_EXCL_START
+void print_version( bool verbose ) {
+  PUTS(
+    PACKAGE_STRING "\n"
+    "Copyright (C) " CDECL_COPYRIGHT_YEAR " " CDECL_PRIMARY_AUTHOR "\n"
+    "License " CDECL_LICENSE " <" CDECL_LICENSE_URL ">.\n"
+    "This is free software: you are free to change and redistribute it.\n"
+    "There is NO WARRANTY to the extent permitted by law.\n"
+  );
+  if ( !verbose )
+    return;
+
+  PUTS( "\nconfigure feature & package options:" );
+  bool printed_opt = false;
+#ifdef NDEBUG
+  PUT_CONFIG_OPT( "disable-assert" );
+#endif /* NDEBUG */
+#ifndef ENABLE_TERM_SIZE
+  PUT_CONFIG_OPT( "disable-term-size" );
+#endif /* ENABLE_TERM_SIZE */
+#ifdef ENABLE_ASAN
+  PUT_CONFIG_OPT( "enable-asan" );
+#endif /* ENABLE_ASAN */
+#ifdef ENABLE_BISON_DEBUG
+  PUT_CONFIG_OPT( "enable-bison-debug" );
+#endif /* ENABLE_BISON_DEBUG */
+#ifdef ENABLE_COVERAGE
+  PUT_CONFIG_OPT( "enable-coverage" );
+#endif /* ENABLE_COVERAGE */
+#ifdef ENABLE_FLEX_DEBUG
+  PUT_CONFIG_OPT( "enable-flex-debug" );
+#endif /* ENABLE_FLEX_DEBUG */
+#ifdef ENABLE_MSAN
+  PUT_CONFIG_OPT( "enable-msan" );
+#endif /* ENABLE_MSAN */
+#ifdef ENABLE_UBSAN
+  PUT_CONFIG_OPT( "enable-ubsan" );
+#endif /* ENABLE_UBSAN */
+#ifndef WITH_READLINE
+  PUT_CONFIG_OPT( "without-readline" );
+#endif /* WITH_READLINE */
+  if ( !printed_opt )
+    PUTS( " none" );
+  putchar( '\n' );
+#ifdef WITH_READLINE
+  printf( "genuine GNU readline(3): %s\n", HAVE_GENUINE_GNU_READLINE ? "yes" : "no" );
+#endif /* WITH_READLINE */
+}
+// LCOV_EXCL_STOP
 
 ///////////////////////////////////////////////////////////////////////////////
 
