@@ -41,6 +41,7 @@
 #include <ctype.h>                      /* for isupper(3) */
 #include <stdbool.h>
 #include <string.h>
+#include <strings.h>
 
 /// @endcond
 
