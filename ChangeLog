@@ -1,3 +1,11 @@
+2026-11-24  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * print.c, util.c: #include fixes.
+   * c_lang.c, cli_options.c: #include fixes.
+   * src/Makefile.am: s/tidy/itidy/
+   * cli_options.c, cli_options.h, print.c, print.h: Moved print_usage &
+     print_version to print.c.
+
 2026-11-04  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
 
    * strbuf.c: Added cast to silence warning.
