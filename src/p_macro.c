@@ -308,8 +308,7 @@ struct param_expand {
 ////////// local functions ////////////////////////////////////////////////////
 
 NODISCARD
-static bool             mex_check( mex_state_t *mex ),
-                        mex_check_concat( mex_state_t*,
+static bool             mex_check_concat( mex_state_t*,
                                           p_token_node_t const* ),
                         mex_check_stringify( mex_state_t*,
                                              p_token_node_t const* ),
@@ -386,7 +385,6 @@ static size_t           p_arg_list_count( p_arg_list_t const* ),
                         p_macro_find_param( p_macro_t const*, char const* );
 
 static void             p_arg_list_trim( p_arg_list_t* );
-static void             p_macro_cleanup( p_macro_t* );
 
 NODISCARD
 static bool             p_macro_is_variadic( p_macro_t const* ),

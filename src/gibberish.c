@@ -82,8 +82,6 @@ struct gib_state {
 
 ////////// local functions ////////////////////////////////////////////////////
 
-static void c_ast_list_gibberish( c_ast_list_t const*, gib_state_t const* );
-static void c_ast_name_gibberish( c_ast_t const*, gib_state_t* );
 static void c_ast_postfix_gibberish( c_ast_t const*, gib_state_t* );
 static void c_ast_qual_name_gibberish( c_ast_t const*, gib_state_t* );
 static void c_ast_space_name_gibberish( c_ast_t const*, gib_state_t* );
@@ -103,9 +101,6 @@ static void c_struct_bind_ast_gibberish( c_ast_t const*, gib_state_t* );
 static void c_typedef_ast_gibberish( c_ast_t const*, c_type_t const*,
                                      gib_state_t* );
 static void gib_init( gib_state_t*, decl_flags_t, FILE* );
-
-NODISCARD
-static bool c_ast_space_before_ptr_ref( c_ast_t const*, gib_state_t const* );
 
 ////////// inline functions ///////////////////////////////////////////////////
 
