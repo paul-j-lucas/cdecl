@@ -406,16 +406,15 @@ static struct option const* get_option( int short_opt ) {
  * Makes the `optstring` (short option) equivalent of \a opts for the third
  * argument of `getopt_long()`.
  *
- * @param opts An array of options to make the short option string from.  Its
- * last element must be all zeros.
  * @return Returns the `optstring` for the third argument of `getopt_long()`.
- * The caller is responsible for freeing it.
+ *
+ * @note The caller is responsible for freeing the returned string.
  */
 NODISCARD
-static char const* make_short_opts( struct option const opts[static const 2] ) {
+static char* make_short_opts( void ) {
   // pre-flight to calculate string length
   unsigned len = 1;                     // for leading ':'
-  for ( struct option const *option = opts; option->name != NULL; ++option ) {
+  FOREACH_CLI_OPTION( option ) {
     assert( option->has_arg >= 0 && option->has_arg <= 2 );
     len += 1 + STATIC_CAST( unsigned, option->has_arg );
   } // for
@@ -424,7 +423,7 @@ static char const* make_short_opts( struct option const opts[static const 2] ) {
   char *s = short_opts;
 
   *s++ = ':';                           // return missing argument as ':'
-  for ( struct option const *option = opts; option->name != NULL; ++option ) {
+  FOREACH_CLI_OPTION( option ) {
     assert( option->val > 0 && option->val < 128 );
     *s++ = STATIC_CAST( char, option->val );
     switch ( option->has_arg ) {
@@ -512,15 +511,15 @@ static c_lang_id_t parse_lang( char const *lang_name ) {
 static void parse_options( int *const pargc, char const *const *pargv[] ) {
   opterr = 0;                           // suppress default error message
 
-  char const *      fout_path = "-";
-  bool              opt_buffer_stdout = true;
-  bool              opt_commands = false;
-  bool              opt_help = false;
-  bool              opt_no_config = false;
-  bool              opt_options = false;
-  unsigned          opt_version = 0;
-  int               short_opt;
-  char const *const short_opts = make_short_opts( OPTIONS );
+  char const *fout_path = "-";
+  bool        opt_buffer_stdout = true;
+  bool        opt_commands = false;
+  bool        opt_help = false;
+  bool        opt_no_config = false;
+  bool        opt_options = false;
+  unsigned    opt_version = 0;
+  int         short_opt;
+  char *const short_opts = make_short_opts();
 
   for (;;) {
     short_opt = getopt_long(
@@ -668,7 +667,7 @@ static void parse_options( int *const pargc, char const *const *pargv[] ) {
     opt_is_set_impl[ short_opt ] = true;
   } // for
 
-  FREE( short_opts );
+  free( short_opts );
 
   *pargc -= optind;
   *pargv += optind;
