@@ -59,10 +59,13 @@
 // standard
 #include <assert.h>
 #include <ctype.h>                      /* for isspace(3) */
+#include <getopt.h>
 #include <stdarg.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <sysexits.h>
 
 /// @endcond
 
