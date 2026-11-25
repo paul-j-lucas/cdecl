@@ -189,13 +189,6 @@ NODISCARD
 c_scope_data_t* c_scope_data_dup( c_scope_data_t const *data );
 
 /**
- * Frees all memory associated with \a data _including_ \a data itself.
- *
- * @param data The \ref c_scope_data to free.  If NULL, does nothing.
- */
-void c_scope_data_free( c_scope_data_t *data );
-
-/**
  * Appends \a name onto the end of \a sname.
  *
  * @param sname The scoped name to append to.
@@ -229,18 +222,6 @@ bool c_sname_check( c_sname_t const *sname, c_loc_t const *sname_loc );
  * @sa c_sname_list_cleanup()
  */
 void c_sname_cleanup( c_sname_t *sname );
-
-/**
- * Frees all memory associated with \a sname _including_ \a sname itself.
- *
- * @param sname The scoped name to free.  If NULL, does nothing.
- *
- * @sa c_sname_cleanup()
- * @sa c_sname_init()
- * @sa c_sname_init_name()
- * @sa c_sname_list_cleanup()
- */
-void c_sname_free( c_sname_t *sname );
 
 /**
  * Gets whether \a sname is a constructor name, i.e., whether the last two

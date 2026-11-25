@@ -58,6 +58,33 @@
 ////////// local functions ////////////////////////////////////////////////////
 
 /**
+ * Frees all memory associated with \a data _including_ \a data itself.
+ *
+ * @param data The \ref c_scope_data to free.  If NULL, does nothing.
+ */
+static void c_scope_data_free( c_scope_data_t *data ) {
+  if ( data != NULL ) {
+    free( data->name );
+    free( data );
+  }
+}
+
+/**
+ * Frees all memory associated with \a sname _including_ \a sname itself.
+ *
+ * @param sname The scoped name to free.  If NULL, does nothing.
+ *
+ * @sa c_sname_cleanup()
+ * @sa c_sname_init()
+ * @sa c_sname_init_name()
+ * @sa c_sname_list_cleanup()
+ */
+static void c_sname_free( c_sname_t *sname ) {
+  c_sname_cleanup( sname );
+  free( sname );
+}
+
+/**
  * Helper function for c_sname_parse() and c_sname_parse_dtor().
  *
  * @param s The string to parse.
@@ -158,13 +185,6 @@ c_scope_data_t* c_scope_data_dup( c_scope_data_t const *src ) {
   return dst;
 }
 
-void c_scope_data_free( c_scope_data_t *data ) {
-  if ( data != NULL ) {
-    free( data->name );
-    free( data );
-  }
-}
-
 bool c_sname_check( c_sname_t const *sname, c_loc_t const *sname_loc ) {
   assert( sname != NULL );
   assert( sname_loc != NULL );
@@ -246,11 +266,6 @@ bool c_sname_check( c_sname_t const *sname, c_loc_t const *sname_loc ) {
 
 void c_sname_cleanup( c_sname_t *sname ) {
   slist_cleanup( sname, POINTER_CAST( slist_free_fn_t, &c_scope_data_free ) );
-}
-
-void c_sname_free( c_sname_t *sname ) {
-  c_sname_cleanup( sname );
-  free( sname );
 }
 
 bool c_sname_is_ctor( c_sname_t const *sname ) {
