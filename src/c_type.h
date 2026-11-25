@@ -1064,7 +1064,6 @@ struct c_type {
  * defined conversions operators.
  *
  * @sa #TS_FUNC_LIKE_CPP
- * @sa #TS_NONMEMBER_FUNC_ONLY
  */
 #define TS_MEMBER_FUNC_ONLY   ( TS_CV | TS_delete | TS_final | TS_override \
                               | TS_ANY_REFERENCE | TS_restrict | TS_virtual )
@@ -1078,14 +1077,6 @@ struct c_type {
  */
 #define TS_NEW_DELETE_OP      ( TS_extern | TS_friend | TS_noexcept \
                               | TS_static | TS_throw )
-
-/**
- * @ingroup c-storage-like-types-group
- * The types that can apply only to non-member functions or operators.
- *
- * @sa #TS_MEMBER_FUNC_ONLY
- */
-#define TS_NONMEMBER_FUNC_ONLY TS_friend
 
 /**
  * @ingroup c-storage-like-types-group
