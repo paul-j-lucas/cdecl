@@ -72,7 +72,8 @@
  *  + Otherwise 0.
  */
 NODISCARD
-size_t c_sname_parse_impl( char const *s, c_sname_t *rv_sname, bool is_dtor ) {
+static size_t c_sname_parse_impl( char const *s, c_sname_t *rv_sname,
+                                  bool is_dtor ) {
   assert( s != NULL );
   assert( rv_sname != NULL );
 
@@ -250,15 +251,6 @@ void c_sname_cleanup( c_sname_t *sname ) {
 void c_sname_free( c_sname_t *sname ) {
   c_sname_cleanup( sname );
   free( sname );
-}
-
-char const* c_sname_global_name( c_sname_t const *sname ) {
-  if ( sname != NULL ) {
-    c_scope_data_t const *const global_data = c_sname_global_data( sname );
-    if ( global_data != NULL )
-      return global_data->name;
-  }
-  return "";                            // LCOV_EXCL_LINE
 }
 
 bool c_sname_is_ctor( c_sname_t const *sname ) {

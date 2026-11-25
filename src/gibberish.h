@@ -138,7 +138,6 @@ char const* c_sname_gibberish( c_sname_t const *sname );
  * something like call this twice in the same `printf()` statement.
  *
  * @sa c_sname_gibberish()
- * @sa c_sname_global_name()
  * @sa c_sname_local_name()
  * @sa c_sname_name_atr()
  * @sa c_sname_scope_sname()

@@ -243,22 +243,6 @@ void c_sname_cleanup( c_sname_t *sname );
 void c_sname_free( c_sname_t *sname );
 
 /**
- * Gets the global name of \a sname (which is the name of the first scope), for
- * example the global name of `S::T::x` is `S`.
- *
- * @param sname The scoped name to get the global name of; may be NULL.
- * @return Returns said name or the empty string if \a sname is empty or NULL.
- *
- * @sa c_sname_gibberish()
- * @sa c_sname_local_name()
- * @sa c_sname_name_atr()
- * @sa c_sname_scope_gibberish()
- * @sa c_sname_scope_sname()
- */
-NODISCARD
-char const* c_sname_global_name( c_sname_t const *sname );
-
-/**
  * Gets whether \a sname is a constructor name, i.e., whether the last two
  * names match, for example `S::T::T`.
  *
@@ -301,7 +285,6 @@ void c_sname_list_cleanup( slist_t *list );
  * @return Returns said name or the empty string if \a sname is empty or NULL.
  *
  * @sa c_sname_gibberish()
- * @sa c_sname_global_name()
  * @sa c_sname_name_atr()
  * @sa c_sname_scope_gibberish()
  * @sa c_sname_scope_sname()
@@ -373,7 +356,6 @@ bool c_sname_parse_dtor( char const *s, c_sname_t *rv_sname );
  * empty, NULL, or not within a scope.
  *
  * @sa c_sname_gibberish()
- * @sa c_sname_global_name()
  * @sa c_sname_local_name()
  * @sa c_sname_name_atr()
  * @sa c_sname_scope_gibberish()
@@ -435,7 +417,6 @@ void c_sname_warn( c_sname_t const *sname, c_loc_t const *sname_loc );
  * &ge; c_sname_count().
  *
  * @sa c_sname_gibberish()
- * @sa c_sname_global_name()
  * @sa c_sname_local_name()
  * @sa c_sname_scope_gibberish()
  * @sa c_sname_scope_sname()
