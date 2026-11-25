@@ -83,12 +83,15 @@ c_ast_kind_t        opt_west_decl_kinds = K_ANY_FUNCTION_RETURN;
 
 ////////// extern constants ///////////////////////////////////////////////////
 
-char const          CDECL_TEST_ALL[]      = "cChm";
 char const          OPT_CDECL_DEBUG_ALL[] = "u";
 char const          OPT_ECSU_ALL[]        = "ecsu";
 char const          OPT_WEST_DECL_ALL[]   = "bflost";
 
 /// @endcond
+
+////////// local constants ////////////////////////////////////////////////////
+
+static char const   CDECL_TEST_ALL[]      = "cChm";
 
 ////////// local variables ////////////////////////////////////////////////////
 
