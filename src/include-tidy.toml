@@ -27,14 +27,14 @@ ignore-as-argument = true
 
 [lexer.c]
 elide-includes = [
-    "stdint.h"
+  "stdint.h"
 ]
 keep-includes = [
-    "errno.h",
-    "inttypes.h",
-    "stdio.h",
-    "stdlib.h",
-    "string.h"
+  "errno.h",
+  "inttypes.h",
+  "stdio.h",
+  "stdlib.h",
+  "string.h"
 ]
 
 [parser.h]
@@ -45,8 +45,8 @@ keep = true
 first = true
 keep = true
 proxy = [
-    "attribute.h",
-    "config.h",
+  "attribute.h",
+  "config.h",
 ]
 
-# vim:se et sw=4 ts=4:
+# vim:se et sw=2 ts=2:
