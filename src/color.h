@@ -112,7 +112,6 @@ typedef enum color_when color_when_t;
 
 extern char const  *sgr_caret;          ///< Color of the caret `^`.
 extern char const  *sgr_error;          ///< Color of `error`.
-extern char const  *sgr_help_keyword;   ///< Color of **cdecl** keyword.
 extern char const  *sgr_help_nonterm;   ///< Color of grammar nonterminal.
 extern char const  *sgr_help_punct;     ///< Color of punctuation.
 extern char const  *sgr_help_title;     ///< Color of help title.
