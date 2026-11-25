@@ -351,16 +351,6 @@
 #define EPUTS(S)                  fputs( (S), stderr )
 
 /**
- * Calls **ferror**(3) and exits if there was an error on \a STREAM.
- *
- * @param STREAM The `FILE` stream to check for an error.
- *
- * @sa #PERROR_EXIT_IF()
- */
-#define FERROR(STREAM) \
-  PERROR_EXIT_IF( ferror( (STREAM) ) != 0, EX_IOERR )
-
-/**
  * Calls **fflush(3)** on \a STREAM, checks for an error, and exits if there
  * was one.
  *
