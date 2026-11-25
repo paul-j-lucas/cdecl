@@ -98,6 +98,46 @@ static char const* fput_list_apc_gets( void const **ppelt ) {
 }
 
 /**
+ * Prints \a s as a string with special characters escaped with backslashes
+ * presumably to be printed within quotes.
+ *
+ * @param s The string to put.  If NULL, prints `null` (unquoted).
+ * @param fout The `FILE` to print to.
+ *
+ * @sa fputs_quoted()
+ */
+static void fputs_escaped( char const *s, FILE *fout ) {
+  assert( fout != NULL );
+
+  if ( s == NULL ) {
+    fputs( "null", fout );
+    return;
+  }
+
+  for ( ; *s != '\0'; ++s ) {
+    unsigned char const c = STATIC_CAST( unsigned char, *s );
+    switch ( c ) {
+      case '"' : fputs( "\\\"", fout ); break;
+      case '\\': fputs( "\\\\", fout ); break;
+      case '\a': fputs( "\\a",  fout ); break;
+      case '\b': fputs( "\\b",  fout ); break;
+      case '\f': fputs( "\\f",  fout ); break;
+      case '\n': fputs( "\\n",  fout ); break;
+      case '\r': fputs( "\\r",  fout ); break;
+      case '\t': fputs( "\\t",  fout ); break;
+      case '\v': fputs( "\\v",  fout ); break;
+
+      default:
+        if ( likely( c >= 0x20 && c < 0x7F ) )
+          fputc( c, fout );
+        else
+          fprintf( fout, "\\x%02x", c );
+        break;
+    } // switch
+  } // for
+}
+
+/**
  * Checks whether \a s is any one of \a matches, case-insensitive.
  *
  * @param s The null-terminated string to check or null.  May be NULL.
@@ -155,37 +195,6 @@ void fput_list( FILE *out, void const *elt,
 void fput_sep( char const *sep, bool *sep_flag, FILE *fout ) {
   if ( true_or_set( sep_flag ) )
     FPUTS( sep, fout );
-}
-
-void fputs_escaped( char const *s, FILE *fout ) {
-  assert( fout != NULL );
-
-  if ( s == NULL ) {
-    fputs( "null", fout );
-    return;
-  }
-
-  for ( ; *s != '\0'; ++s ) {
-    unsigned char const c = STATIC_CAST( unsigned char, *s );
-    switch ( c ) {
-      case '"' : fputs( "\\\"", fout ); break;
-      case '\\': fputs( "\\\\", fout ); break;
-      case '\a': fputs( "\\a",  fout ); break;
-      case '\b': fputs( "\\b",  fout ); break;
-      case '\f': fputs( "\\f",  fout ); break;
-      case '\n': fputs( "\\n",  fout ); break;
-      case '\r': fputs( "\\r",  fout ); break;
-      case '\t': fputs( "\\t",  fout ); break;
-      case '\v': fputs( "\\v",  fout ); break;
-
-      default:
-        if ( likely( c >= 0x20 && c < 0x7F ) )
-          fputc( c, fout );
-        else
-          fprintf( fout, "\\x%02x", c );
-        break;
-    } // switch
-  } // for
 }
 
 void fputs_quoted( char const *s, FILE *fout ) {
