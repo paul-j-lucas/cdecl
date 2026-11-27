@@ -1,0 +1,179 @@
+##
+#       cdecl -- C gibberish translator
+#       src/symbol-tidy.toml
+#
+#       Copyright (C) 2026  Paul J. Lucas
+#
+#       This program is free software: you can redistribute it and/or modify
+#       it under the terms of the GNU General Public License as published by
+#       the Free Software Foundation, either version 3 of the License, or
+#       (at your option) any later version.
+#
+#       This program is distributed in the hope that it will be useful,
+#       but WITHOUT ANY WARRANTY; without even the implied warranty of
+#       MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#       GNU General Public License for more details.
+#
+#       You should have received a copy of the GNU General Public License
+#       along with this program.  If not, see <http://www.gnu.org/licenses/>.
+##
+
+##
+# Symbol-tidy configuration file.
+# See <https://github.com/paul-j-lucas/symbol-tidy>
+##
+
+[symbol-tidy]
+ignore-paths = [
+  "config.h"
+]
+root-symbols-from = [
+  "red_black.h",
+  "strbuf.h"
+]
+
+[c_ast_unreference]
+ignore-unneeded-extern = true
+
+[c_lang.h]
+ignore-symbols = [
+  "LANG_ALIGNED_CSUS",
+  "LANG_ATTRIBUTES",
+  "LANG_auto_PARAMS",
+  "LANG_auto_POINTER_TYPES",
+  "LANG_auto_RETURN_TYPES",
+  "LANG_auto_TYPE_MULTI_DECL",
+  "LANG_CAPTURE_STAR_THIS",
+  "LANG_C_OLD",
+  "LANG_COMPOUND_LITERAL_STORAGE",
+  "LANG_constexpr_RETURN_TYPES",
+  "LANG_CPP_OLD",
+  "LANG_CSU_RETURN_TYPES",
+  "LANG_default_RELOPS",
+  "LANG_delete_REASON",
+  "LANG_enum_BITFIELDS",
+  "LANG_extern_void",
+  "LANG_FIXED_TYPE_enum",
+  "LANG_IMPLICIT_int",
+  "LANG_inline_namespace",
+  "LANG_inline_VARIABLES",
+  "LANG_KNR_FUNC_DEFS",
+  "LANG_MEMBER_FUNCTIONS",
+  "LANG_NESTED_TYPES",
+  "LANG___noreturn__",
+  "LANG__Noreturn_NOT_DEPRECATED",
+  "LANG_P_CONCAT",
+  "LANG_P_STRINGIFY",
+  "LANG_P___VA_OPT__",
+  "LANG_register_NOT_DEPRECATED",
+  "LANG_TENTATIVE_DEFS",
+  "LANG_USER_DEF_CONVS",
+  "LANG_VARIADIC_MACROS",
+  "LANG_VARIADIC_ONLY_PARAMS",
+  "LANG_volatile_PARAMS_NOT_DEPRECATED",
+  "LANG_volatile_RETURN_TYPES_NOT_DEPRECATED",
+  "LANG_volatile_STRUCTURED_BINDINGS_NOT_DEPRECATED",
+]
+
+[cli_options.c]
+ignore-symbols = [
+  "OPT_ALT_TOKENS",
+  "OPT_CDECL_DEBUG",
+  "OPT_COLOR",
+  "OPT_COMMANDS",
+  "OPT_CONFIG",
+  "OPT_DIGRAPHS",
+  "OPT_EAST_CONST",
+  "OPT_ECHO_COMMANDS",
+  "OPT_EXPLICIT_ECSU",
+  "OPT_EXPLICIT_INT",
+  "OPT_FILE",
+  "OPT_HELP",
+  "OPT_INFER_COMMAND",
+  "OPT_LANGUAGE",
+  "OPT_LINENO",
+  "OPT_NO_BUFFER_STDOUT",
+  "OPT_NO_CONFIG",
+  "OPT_NO_ENGLISH_TYPES",
+  "OPT_NO_PROMPT",
+  "OPT_NO_SEMICOLON",
+  "OPT_NO_TYPEDEFS",
+  "OPT_NO_USING",
+  "OPT_OPTIONS",
+  "OPT_OUTPUT",
+  "OPT_PERMISSIVE_TYPES",
+  "OPT_TRAILING_RETURN",
+  "OPT_TRIGRAPHS",
+  "OPT_VERSION",
+  "OPT_WEST_DECL",
+]
+
+[color.h]
+ignore-symbols = [
+  "SGR_BG_BLACK",
+  "SGR_BG_BLUE",
+  "SGR_BG_CYAN",
+  "SGR_BG_GREEN",
+  "SGR_BG_MAGENTA",
+  "SGR_BG_RED",
+  "SGR_BG_WHITE",
+  "SGR_BG_YELLOW",
+  "SGR_FG_BLACK",
+  "SGR_FG_WHITE",
+]
+
+[lexer.c]
+ignore-undefined = true
+ignore-unneeded-extern = true
+ignore-unneeded-forward = true
+ignore-unused = true
+
+[parser.c]
+ignore-undefined = true
+ignore-unneeded-extern = true
+ignore-unneeded-forward = true
+ignore-unused = true
+
+[parser.h]
+ignore-unused = true
+
+[print.c]
+ignore-symbols = [
+  "PUT_CONFIG_OPT"
+]
+
+[types.h]
+ignore-symbols = [
+  "PREDEF_TYPES_REQUIRED"
+]
+
+[util.h]
+ignore-symbols = [
+  "ARG_11",
+  "ARGS_HAS_COMMA",
+  "ARGS_IS_EMPTY",
+  "ARGS_IS_EMPTY_CASES",
+  "ARGS_IS_EMPTY_COMMA",
+  "ARGS_IS_EMPTY_RESULT_0001",
+
+  "CHARIFY_0", "CHARIFY_1", "CHARIFY_2", "CHARIFY_3", "CHARIFY_4",
+  "CHARIFY_5", "CHARIFY_6", "CHARIFY_7", "CHARIFY_8", "CHARIFY_9",
+  "CHARIFY_A", "CHARIFY_B", "CHARIFY_C", "CHARIFY_D", "CHARIFY_E",
+  "CHARIFY_F", "CHARIFY_G", "CHARIFY_H", "CHARIFY_I", "CHARIFY_J",
+  "CHARIFY_K", "CHARIFY_L", "CHARIFY_M", "CHARIFY_N", "CHARIFY_O",
+  "CHARIFY_P", "CHARIFY_Q", "CHARIFY_R", "CHARIFY_S", "CHARIFY_T",
+  "CHARIFY_U", "CHARIFY_V", "CHARIFY_W", "CHARIFY_X", "CHARIFY_Y",
+  "CHARIFY_Z", "CHARIFY__", "CHARIFY_a", "CHARIFY_b", "CHARIFY_c",
+  "CHARIFY_d", "CHARIFY_e", "CHARIFY_f", "CHARIFY_g", "CHARIFY_h",
+  "CHARIFY_i", "CHARIFY_j", "CHARIFY_k", "CHARIFY_l", "CHARIFY_m",
+  "CHARIFY_n", "CHARIFY_o", "CHARIFY_p", "CHARIFY_q", "CHARIFY_r",
+  "CHARIFY_s", "CHARIFY_t", "CHARIFY_u", "CHARIFY_v", "CHARIFY_w",
+  "CHARIFY_x", "CHARIFY_y", "CHARIFY_z",
+
+  "NAME5", "NAME5_HELPER",
+
+  "STATIC_ASSERT_1",
+  "STATIC_ASSERT_2",
+]
+
+# vim:se et sw=2 ts=2:

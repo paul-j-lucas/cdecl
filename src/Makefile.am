@@ -50,7 +50,9 @@ endif
 AM_YFLAGS =		-d -Wno-yacc
 LDADD =			$(top_builddir)/lib/libgnu.a
 
-TIDY_FLAGS =		-Xtidy --verbose=f -Xtidy --error=never
+TIDY_FLAGS =		-Xtidy --error=never
+ITIDY_FLAGS =		$(TIDY_FLAGS) -Xtidy --verbose=f
+STIDY_FLAGS =		$(TIDY_FLAGS) -Xtidy --verbose=F
 TIDY_CFLAGS =		$(CFLAGS) $(AM_CFLAGS) $(CPPFLAGS) $(AM_CPPFLAGS)
 
 BUILT_SOURCES =		parser.c parser.h lexer.c
@@ -152,6 +154,9 @@ itidy:
 	  [ ! -f "$$file" ] || \
 	    include-tidy $(TIDY_FLAGS) $(TIDY_CFLAGS) "$$file" || exit $$?; \
 	done
+
+stidy:
+	@symbol-tidy $(STIDY_FLAGS) $(TIDY_CFLAGS) *.c
 
 clean-local:
 	rm -f $(BUILT_SOURCES) $(SYMLINKS) parser.output
