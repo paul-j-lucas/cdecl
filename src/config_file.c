@@ -59,22 +59,22 @@
 ////////// enums //////////////////////////////////////////////////////////////
 
 /**
- * Options for the config_open() function.
+ * Options for the cfg_open() function.
  */
-enum config_opts {
-  CONFIG_OPT_NONE              = 0,       ///< No options.
-  CONFIG_OPT_ERROR_IS_FATAL    = 1 << 0,  ///< An error is fatal.
-  CONFIG_OPT_IGNORE_NOT_FOUND  = 1 << 1   ///< Ignore file not found.
+enum cfg_opts {
+  CFG_OPT_NONE              = 0,        ///< No options.
+  CFG_OPT_ERROR_IS_FATAL    = 1 << 0,   ///< An error is fatal.
+  CFG_OPT_IGNORE_NOT_FOUND  = 1 << 1    ///< Ignore file not found.
 };
 
 ////////// typedefs ///////////////////////////////////////////////////////////
 
-typedef enum config_opts config_opts_t;
+typedef enum cfg_opts cfg_opts_t;
 
 ////////// local functions ////////////////////////////////////////////////////
 
 NODISCARD
-static FILE*        config_open( char const*, config_opts_t );
+static FILE*        cfg_open( char const*, cfg_opts_t );
 
 NODISCARD
 static char const*  home_dir( void );
@@ -96,25 +96,25 @@ static char const*  home_dir( void );
  *  5. `$XDG_CONFIG_DIRS/cdecl` for each path or `/etc/xdg/cdecl`.
  * @endparblock
  *
- * @param config_path The full path to a configuration file.  May be NULL.
+ * @param cfg_path The full path to a configuration file.  May be NULL.
  * @param sbuf The strbuf to use. It _must_ be initialized. Upon return, it
  * contains the full path of the configuration file that was found, if any.
  * @return Returns the `FILE*` for the configuration file if found or NULL if
  * not.
  */
 NODISCARD
-static FILE* config_find( char const *config_path, strbuf_t *sbuf ) {
+static FILE* cfg_find( char const *cfg_path, strbuf_t *sbuf ) {
   assert( sbuf != NULL );
 
-  FILE *config_file;
+  FILE *cfg_file;
   char const *home = NULL;
 
   switch ( 1 ) {
     case 1:
       // Try --config/-c command-line option.
-      config_file = config_open( config_path, CONFIG_OPT_ERROR_IS_FATAL );
-      if ( config_file != NULL ) {
-        strbuf_puts( sbuf, config_path );
+      cfg_file = cfg_open( cfg_path, CFG_OPT_ERROR_IS_FATAL );
+      if ( cfg_file != NULL ) {
+        strbuf_puts( sbuf, cfg_path );
         break;
       }
       FALLTHROUGH;
@@ -122,8 +122,8 @@ static FILE* config_find( char const *config_path, strbuf_t *sbuf ) {
     case 2:;
       // 2. Try $CDECLRC.
       char const *const cdeclrc_path = null_if_empty( getenv( "CDECLRC" ) );
-      config_file = config_open( cdeclrc_path, CONFIG_OPT_NONE );
-      if ( config_file != NULL ) {
+      cfg_file = cfg_open( cdeclrc_path, CFG_OPT_NONE );
+      if ( cfg_file != NULL ) {
         strbuf_puts( sbuf, cdeclrc_path );
         break;
       }
@@ -135,7 +135,7 @@ static FILE* config_find( char const *config_path, strbuf_t *sbuf ) {
         // LCOV_EXCL_START
         strbuf_puts( sbuf, home );
         strbuf_paths( sbuf, "." CDECL "rc" );
-        config_file = config_open( sbuf->str, CONFIG_OPT_IGNORE_NOT_FOUND );
+        cfg_file = cfg_open( sbuf->str, CFG_OPT_IGNORE_NOT_FOUND );
         // LCOV_EXCL_STOP
       }
       FALLTHROUGH;
@@ -143,11 +143,10 @@ static FILE* config_find( char const *config_path, strbuf_t *sbuf ) {
     case 4:;
       // Try $XDG_CONFIG_HOME/cdecl/cdeclrc or
       // $HOME/.config/cdecl/cdeclrc.
-      char const *const config_dir
-        = null_if_empty( getenv( "XDG_CONFIG_HOME" ) );
+      char const *const cfg_dir = null_if_empty( getenv( "XDG_CONFIG_HOME" ) );
       strbuf_reset( sbuf );
-      if ( config_dir != NULL ) {
-        strbuf_puts( sbuf, config_dir );
+      if ( cfg_dir != NULL ) {
+        strbuf_puts( sbuf, cfg_dir );
       }
       else if ( home != NULL ) {
         // LCOV_EXCL_START
@@ -158,38 +157,38 @@ static FILE* config_find( char const *config_path, strbuf_t *sbuf ) {
       if ( sbuf->len > 0 ) {
         strbuf_paths( sbuf, CDECL );
         strbuf_paths( sbuf, CDECL "rc" );
-        config_file = config_open( sbuf->str, CONFIG_OPT_IGNORE_NOT_FOUND );
-        if ( config_file != NULL )
+        cfg_file = cfg_open( sbuf->str, CFG_OPT_IGNORE_NOT_FOUND );
+        if ( cfg_file != NULL )
           break;
       }
       FALLTHROUGH;
 
     case 5:;
       // Try $XDG_CONFIG_DIRS/cdecl or /etc/xdg/cdecl.
-      char const *config_dirs = null_if_empty( getenv( "XDG_CONFIG_DIRS" ) );
-      if ( config_dirs == NULL )
-        config_dirs = "/etc/xdg";       // LCOV_EXCL_LINE
+      char const *cfg_dirs = null_if_empty( getenv( "XDG_CONFIG_DIRS" ) );
+      if ( cfg_dirs == NULL )
+        cfg_dirs = "/etc/xdg";          // LCOV_EXCL_LINE
       strbuf_reset( sbuf );
       for (;;) {
-        char const *const next_sep = strchr( config_dirs, ':' );
+        char const *const next_sep = strchr( cfg_dirs, ':' );
         size_t const dir_len = next_sep != NULL ?
-          STATIC_CAST( size_t, next_sep - config_dirs ) : strlen( config_dirs );
+          STATIC_CAST( size_t, next_sep - cfg_dirs ) : strlen( cfg_dirs );
         if ( dir_len > 0 ) {
-          strbuf_putsn( sbuf, config_dirs, dir_len );
+          strbuf_putsn( sbuf, cfg_dirs, dir_len );
           strbuf_paths( sbuf, CDECL );
           strbuf_paths( sbuf, CDECL "rc" );
-          config_file = config_open( sbuf->str, CONFIG_OPT_IGNORE_NOT_FOUND );
-          if ( config_file != NULL )
+          cfg_file = cfg_open( sbuf->str, CFG_OPT_IGNORE_NOT_FOUND );
+          if ( cfg_file != NULL )
             break;
           strbuf_reset( sbuf );
         }
         if ( next_sep == NULL )
           break;
-        config_dirs = next_sep + 1;
+        cfg_dirs = next_sep + 1;
       } // for
   } // switch
 
-  return config_file;
+  return cfg_file;
 }
 
 /**
@@ -201,20 +200,20 @@ static FILE* config_find( char const *config_path, strbuf_t *sbuf ) {
  * error or if \a path is NULL.
  */
 NODISCARD
-static FILE* config_open( char const *path, config_opts_t opts ) {
+static FILE* cfg_open( char const *path, cfg_opts_t opts ) {
   if ( path == NULL )
     return NULL;
 
-  FILE *const config_file = fopen( path, "r" );
-  if ( config_file == NULL ) {
+  FILE *const cfg_file = fopen( path, "r" );
+  if ( cfg_file == NULL ) {
     switch ( errno ) {
       case ENOENT:
-        if ( (opts & CONFIG_OPT_IGNORE_NOT_FOUND) != 0 )
+        if ( (opts & CFG_OPT_IGNORE_NOT_FOUND) != 0 )
           break;
         FALLTHROUGH;
       default:
         EPRINTF( "%s: ", prog_name );
-        if ( (opts & CONFIG_OPT_ERROR_IS_FATAL) != 0 ) {
+        if ( (opts & CFG_OPT_ERROR_IS_FATAL) != 0 ) {
           print_error( /*loc=*/NULL,
             "configuration file \"%s\": %s\n", path, STRERROR()
           );
@@ -227,7 +226,7 @@ static FILE* config_open( char const *path, config_opts_t opts ) {
     } // switch
   }
 
-  return config_file;
+  return cfg_file;
 }
 
 // LCOV_EXCL_START
@@ -262,27 +261,27 @@ static char const* home_dir( void ) {
 /**
  * Initializes **cdecl** via a configuration file.
  *
- * @param config_path The full path of the configuration file to read. May be
+ * @param cfg_path The full path of the configuration file to read. May be
  * NULL.
  *
  * @note This function must be called at most once.
  */
-void config_init( char const *config_path ) {
+void cfg_init( char const *cfg_path ) {
   ASSERT_RUN_ONCE();
 
   strbuf_t sbuf = STRBUF_INIT();
-  FILE *const config_file = config_find( config_path, &sbuf );
+  FILE *const cfg_file = cfg_find( cfg_path, &sbuf );
   int rv_parse = EX_OK;
 
-  if ( config_file != NULL ) {
+  if ( cfg_file != NULL ) {
     cdecl_input_path = sbuf.str;
     bool const echo_file_markers = opt_echo_commands && !cdecl_is_interactive;
     if ( echo_file_markers )
       PRINTF( "/* begin \"%s\" */\n", cdecl_input_path );
-    rv_parse = cdecl_parse_file( config_file );
+    rv_parse = cdecl_parse_file( cfg_file );
     if ( echo_file_markers && rv_parse == EX_OK )
       PRINTF( "/* end \"%s\" */\n", cdecl_input_path );
-    fclose( config_file );
+    fclose( cfg_file );
     cdecl_input_path = NULL;
   }
 
