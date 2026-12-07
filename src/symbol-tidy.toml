@@ -33,7 +33,7 @@ root-symbols-from = [
 ]
 
 [c_ast_unreference]
-ignore-unneeded-extern = true
+ignore-extern = true
 
 [c_lang.h]
 ignore-symbols = [
@@ -124,14 +124,14 @@ ignore-symbols = [
 
 [lexer.c]
 ignore-undefined = true
-ignore-unneeded-extern = true
-ignore-unneeded-forward = true
+ignore-extern = true
+ignore-forward = true
 ignore-unused = true
 
 [parser.c]
 ignore-undefined = true
-ignore-unneeded-extern = true
-ignore-unneeded-forward = true
+ignore-extern = true
+ignore-forward = true
 ignore-unused = true
 
 [parser.h]
