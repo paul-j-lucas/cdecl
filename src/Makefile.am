@@ -150,10 +150,7 @@ $(SYMLINKS): $(CDECL)
 	$(LN_S) $(CDECL) $@
 
 itidy:
-	@for file in *.h *.c; do \
-	  [ ! -f "$$file" ] || \
-	    include-tidy $(TIDY_FLAGS) $(TIDY_CFLAGS) "$$file" || exit $$?; \
-	done
+	@include-tidy $(ITIDY_FLAGS) $(TIDY_CFLAGS) *.[ch]
 
 stidy:
 	@symbol-tidy $(STIDY_FLAGS) $(TIDY_CFLAGS) *.c

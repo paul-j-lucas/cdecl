@@ -28,7 +28,7 @@ keep-includes = "c_type.h"
 proxy = "parser.h"
 
 [config.h]
-ignore-as-argument = true
+ignore-path = true
 
 [lexer.c]
 elide-includes = [
@@ -43,7 +43,7 @@ keep-includes = [
 ]
 
 [parser.h]
-ignore-as-argument = true
+ignore-path = true
 keep = true
 
 [pjl_config.h]
