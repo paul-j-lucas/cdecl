@@ -24,9 +24,6 @@
 ##
 
 [symbol-tidy]
-ignore-paths = [
-  "config.h"
-]
 root-symbols-from = [
   "red_black.h",
   "strbuf.h"
@@ -121,6 +118,9 @@ ignore-symbols = [
   "SGR_FG_BLACK",
   "SGR_FG_WHITE",
 ]
+
+[config.h]
+ignore-path = true
 
 [lexer.c]
 ignore-undefined = true
