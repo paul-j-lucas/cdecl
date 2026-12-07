@@ -1,5 +1,26 @@
+2026-12-06  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * src/Makefile.am, include-tidy.toml: Updated for include-tidy 4.0.
+   * symbol-tidy.toml: Updated.
+
+2026-11-27  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
+
+   * src/Makefile.am, symbol-tidy.toml: Added symbol-tidy.toml.
+
 2026-11-24  Paul J. Lucas <7366785+paul-j-lucas@users.noreply.github.com>
 
+   * options.c: Made CDECL_TEST_ALL have internal linkage.
+   * debug.out: Fixed expected debug test output.
+   * share/man/man1/cdecl.1, color.c, color.h: Removed sgr_help_keyword -- not
+     actually used.
+   * c_type.h: Removed TS_NONMEMBER_FUNC_ONLY -- not used.
+   * c_sname.c, c_sname.h: Gave c_scope_data_free & c_sname_free internal
+     linkage.
+   * util.c, util.h: Made fputs_escaped have internal linkage.
+   * c_sname.c, c_sname.h, gibberish.h: Removed c_sname_global_name -- not
+     used.
+   * util.h: Removed FERROR -- not used.
+   * c_ast_check.c, gibberish.c, p_macro.c: Removed unneeded declarations.
    * print.c, util.c: #include fixes.
    * c_lang.c, cli_options.c: #include fixes.
    * src/Makefile.am: s/tidy/itidy/
