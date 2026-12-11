@@ -38,7 +38,7 @@ EXCLUDE                 = src/config.h \
 EXCLUDE_PATTERNS        = *_test.c
 
 OUTPUT_DIRECTORY        = docs
-HTML_EXTRA_STYLESHEET   = cdecl.css
+HTML_EXTRA_STYLESHEET   = Doxygen-pjl.css
 HTML_OUTPUT             = .
 
 EXTRACT_ALL             = YES

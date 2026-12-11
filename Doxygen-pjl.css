@@ -1,6 +1,6 @@
 /*
-**      cdecl -- C gibberish translator
-**      cdecl.css
+**      PJL Doxygen CSS
+**      Doxygen-pjl.css
 **
 **      Copyright (C) 2021-2026  Paul J. Lucas
 **
@@ -46,6 +46,12 @@
   padding-right: 1em;
 }
 
+/* Make blockquotes inside @note match the note's background */
+dl.note blockquote.doxtable {
+  background-color: var(--note-color-bg);
+  border-left-color: var(--note-color-hl);
+}
+
 /* Make "Remarks" section look like it used to. */
 dl.remark {
   background: var(--page-background-color);
@@ -62,6 +68,10 @@ dl.remark dt {
 
 dl.remark dd {
   margin-left: 42px;
+}
+
+dl.remark .tt {
+  background: none;
 }
 
 /* vim:set et sw=2 ts=2: */
