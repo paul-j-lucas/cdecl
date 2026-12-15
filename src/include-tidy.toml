@@ -44,11 +44,11 @@ keep-includes = [
 
 [parser.h]
 ignore-path = true
-keep = true
+keep-include = true
 
 [pjl_config.h]
-first = true
-keep = true
+first-include = true
+keep-include = true
 proxy = [
   "attribute.h",
   "config.h",
